@@ -20,6 +20,7 @@ def body(text, language):
     for block in filter(None, (b.strip() for b in re.split(r"\n\s*\n", text))):
         block = html.escape(" ".join(block.split()), quote=False)
         block = re.sub(r"\[(email|էլ\. հասցե)\]", f'<a href="{CONTACT}">{WORDS[language][3]}</a>', block)
+        block = re.sub(r"\[([^\]]+)\]\((https://[^)]+)\)", r'<a href="\2">\1</a>', block)
         if block.startswith("# "): out.append(f"<h1>{block[2:]}</h1>")
         elif part := re.match(r"\*\*(.+?)\*\*\s*(.*)", block): out.append(f"<h2>{part[1].rstrip('.։:՝')}</h2>\n<p>{part[2]}</p>")
         else: out.append(f"<p>{block}</p>")
